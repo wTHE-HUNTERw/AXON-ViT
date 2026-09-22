@@ -1,0 +1,29 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Datasets & Raw Medical Imaging (>100MB)
+data/
+checkpoints/
+*.nii
+*.nii.gz
+*.bval
+*.bvec
+*.pt
+
+# Model Weights (>100MB)
+# Note: best_dti_transformer.pth is 16MB and tracked for out-of-the-box evaluation
+*.pth
+!best_dti_transformer.pth
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
