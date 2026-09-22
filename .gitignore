@@ -25,5 +25,5 @@ env/
 # IDE & OS
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
+# Large Generated Visualizations (>100MB)
+*_plotly.html

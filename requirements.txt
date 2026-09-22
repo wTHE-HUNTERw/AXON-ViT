@@ -5,3 +5,4 @@ nibabel>=5.0.0
 dipy>=1.7.0
 tqdm>=4.64.0
 requests>=2.28.0
+plotly>=5.0.0

@@ -72,21 +72,38 @@ Durante el entrenamiento se monitoreó la síntesis en tiempo real:
 
 ---
 
-## 💻 Visor Interactivo 3D en el Navegador
+## 💻 Visores Interactivos: 3D Volumétrico y 2D Axial
 
-El repositorio incluye **`brain_viewer.html`**, una aplicación web interactiva autónoma (HTML5/Canvas/CSS moderno) que permite explorar el volumen cerebral corte por corte sin necesidad de instalar entornos Python.
+El repositorio incluye dos herramientas de visualización interactiva de última generación:
 
-### Características del Visor:
-* 🎚️ **Scrubber Axial 3D**: Navega por todos los cortes axiales del cerebro con deslizador suave o teclas de dirección.
-* 👁️ **Alternador de Modalidades**: Alterna en tiempo real entre *Anatómica ($b_0$)*, *DTI Real (Ground Truth)* y *AXON-ViT Predicho*.
-* 🔍 **Lente de Aumento y Píxel Inspector**: Muestra los componentes RGB y la dirección principal del tensor en cada vóxel.
-* 📊 **HUD de Métricas en Vivo**: Muestra PSNR y MAE exactos para el corte visualizado.
+### 1. 🧊 Visor de Volumen 3D Interactivo (`brain_volume_3d.html` / `viewer_3d.py`)
+Reconstrucción tridimensional completa por apilamiento axial con **Three.js / WebGL acelerado por GPU a 60 FPS**. Permite comparar de forma directa y sincronizada en el espacio 3D el cerebro real frente a la síntesis del Transformer:
+
+* 🌐 **Apilamiento y Vista Despiezada ("Exploded View")**: Control deslizante de espaciado Z para compactar o separar las láminas axiales en 3D.
+* 👥 **Comparación Lado a Lado Sincronizada**: Ambos cerebros (*Ground Truth* vs *AXON-ViT*) giran, se desplazan y se escalan juntos en tiempo real.
+* ✂️ **Recorte Tridimensional (Clipping Planes)**: Deslizadores de corte mínimo y máximo para explorar estructuras profundas (Cuerpo Calloso, Haz Corticoespinal).
+* 🔄 **Modos de Visualización**: DTI Color FA, Mapa de Error 3D volumétrico, y Entrada Anatómica $b_0$ vs DTI.
+* 🎥 **Cámara y Giro Automático**: Vistas ortogonales rápidas (Axial, Coronal, Sagital, Isométrica) y modo auto-rotación 360°.
 
 ```bash
-# Para usar el visor:
-# Simplemente abre el archivo con tu navegador preferido:
-start brain_viewer.html   # En Windows
-open brain_viewer.html    # En macOS
+# Para generar y abrir el visor 3D:
+python viewer_3d.py
+
+# O abrir directamente el archivo interactivo:
+start brain_volume_3d.html   # En Windows
+open brain_volume_3d.html    # En macOS
+```
+
+### 2. 🎚️ Visor Axial 2D Corte a Corte (`brain_viewer.html` / `viewer.py`)
+* Navega por los cortes axiales individuales mediante deslizador suave en navegador o Matplotlib.
+* Alterna entre resonancia anatómica, Ground Truth real y predicción del Transformer.
+
+```bash
+# Visor 2D en Matplotlib:
+python viewer.py
+
+# Visor 2D en Navegador:
+start brain_viewer.html
 ```
 
 ---
@@ -134,8 +151,10 @@ AXON-ViT/
 ├── transformer_mini.py              # Definición de la arquitectura AXON-ViT
 ├── train.py                         # Script de entrenamiento con validación
 ├── evaluate.py                      # Evaluación con métricas (PSNR, MAE, SSIM)
-├── viewer.py                        # Visor interactivo en Matplotlib
-├── brain_viewer.html                # Visor web interactivo 3D interactivo
+├── viewer.py                        # Visor 2D corte a corte en Matplotlib
+├── viewer_3d.py                     # Generador y ejecutor del Visor de Volumen 3D
+├── brain_viewer.html                # Visor web 2D corte a corte
+├── brain_volume_3d.html             # Visor web de Volumen 3D apilado (WebGL)
 ├── best_dti_transformer.pth        # Pesos preentrenados del modelo (16.4 MB)
 ├── requirements.txt                 # Dependencias del proyecto
 ├── LICENSE                          # Licencia MIT
